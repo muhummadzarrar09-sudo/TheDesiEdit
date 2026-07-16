@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Desi Edit — Desi life, honestly reviewed.</title>
+  <meta name="description" content="Honest reviews of everything desi — food, fashion, beauty, home & weddings. Curated. Reviewed. Desi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Lora:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="%23C2255C"/><path d="M40 18c-9 0-17 7-17 16 0 7 5 12 11 12 5 0 9-4 9-9 0-4-3-7-7-7-3 0-5 2-5 5 0 2 2 4 4 4" fill="none" stroke="%23FBF6EE" stroke-width="3.5" stroke-linecap="round"/></svg>' />
+</head>
+<body>
+
+  <!-- fixed background stack: scrubbed video (when available) → ambient fallback → tint -->
+  <video id="bgv" class="bg-video" muted playsinline preload="auto" src="/bg.mp4"></video>
+  <div class="bg-ambient" id="bg-ambient" aria-hidden="true">
+    <div class="amb-blob amb-blob--rani"></div>
+    <div class="amb-blob amb-blob--marigold"></div>
+    <div class="amb-blob amb-blob--mehndi"></div>
+  </div>
+  <div class="bg-tint" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a href="#home" class="nav__logo">
+      <svg class="paisley" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M40 14c-11 0-20 8.5-20 19 0 8.5 6 14.5 13 14.5 6 0 10.5-4.5 10.5-10.5 0-4.8-3.5-8.5-8-8.5-3.6 0-6 2.4-6 5.8 0 2.6 2 4.7 4.5 4.7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <span>The <em>Desi</em> Edit</span>
+    </a>
+    <nav class="nav__links">
+      <a href="#verdicts">Reviews</a>
+      <a href="#materials">The look</a>
+      <a href="#workflow">For you</a>
+      <a href="#specs">How it works</a>
+      <a href="#buy" class="glass-btn glass-btn--primary glass-btn--small">Subscribe</a>
+    </nav>
+  </header>
+
+  <div id="page">
+
+    <!-- ── 1 · HERO ── -->
+    <section id="home" class="hero">
+      <div class="hero__inner">
+        <p class="hero__kicker">Curated · Reviewed · Desi</p>
+        <h1 class="hero__title">Desi life,<br /><span class="accent-i">honestly</span> reviewed.</h1>
+        <p class="hero__sub">Food, fashion, beauty, home &amp; weddings — reviewed from real
+          experience, ending in a verdict you can shop on. No paid hype. Ever.</p>
+        <div class="hero__ctas">
+          <a href="#buy" class="glass-btn glass-btn--primary">Join the Weekly Edit</a>
+          <a href="#impact" class="glass-btn">Scroll the story</a>
+        </div>
+      </div>
+      <div class="hero__scrollcue" aria-hidden="true"><span></span></div>
+    </section>
+
+    <!-- ── 2 · IMPACT · pinned word reveal ── -->
+    <section id="impact" class="impact">
+      <div class="impact__pin">
+        <p class="impact__label" lang="ur">سچی بات</p>
+        <h2 class="impact__head" id="impact-words">Every verdict here is bought, worn, tasted and lived — before it is written.</h2>
+      </div>
+    </section>
+
+    <!-- ── 3 · KEY FEATURE 1 · the verdict system ── -->
+    <section id="verdicts" class="verdicts">
+      <div class="section-head">
+        <p class="kicker">Key feature № 1</p>
+        <h2>Every review ends in a verdict.</h2>
+        <p class="section-head__sub">No vague "it's nice hai" endings — a straight answer you can act on.</p>
+      </div>
+      <div class="verdicts__trio">
+        <div class="glass verdict-chip"><span class="verdict verdict--worth">✓ Worth It</span><p>Spend your money. I'd buy it again and defend it in the group chat.</p></div>
+        <div class="glass verdict-chip"><span class="verdict verdict--skip">✕ Skip It</span><p>Save your money. I took the hit so you don't have to.</p></div>
+        <div class="glass verdict-chip"><span class="verdict verdict--onlyif">～ Only If…</span><p>It depends — and I'll tell you exactly who it's for.</p></div>
+      </div>
+      <div class="showcase__cards">
+        <!-- Sample placeholder reviews — replace with real ones before launch -->
+        <article class="glass review-card">
+          <div class="review-card__top"><span class="chip">Food &amp; Chai</span><span class="verdict verdict--worth">✓ Worth It</span></div>
+          <h3>The rooftop chai khana everyone's posting</h3>
+          <p>The doodh patti is the best I've had this year — but go for the chai, not the food.
+            The samosas are an afterthought.</p>
+          <span class="stars">★★★★☆</span>
+        </article>
+        <article class="glass review-card">
+          <div class="review-card__top"><span class="chip">Fashion &amp; Lawn</span><span class="verdict verdict--skip">✕ Skip It</span></div>
+          <h3>That viral lawn collection — unstitched truth</h3>
+          <p>The campaign photos are stunning. The fabric is not. It creased before I finished
+            unfolding it. Save your money.</p>
+          <span class="stars">★★☆☆☆</span>
+        </article>
+        <article class="glass review-card">
+          <div class="review-card__top"><span class="chip">Beauty</span><span class="verdict verdict--onlyif">～ Only If…</span></div>
+          <h3>The kohl that claims it won't smudge</h3>
+          <p>It mostly doesn't — for about six hours. Lovely for daily wear; risky for a full
+            shaadi day.</p>
+          <span class="stars">★★★★☆</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── 4 · KEY FEATURE 2 · honesty by design ── -->
+    <section id="principles" class="features">
+      <div class="section-head">
+        <p class="kicker">Key feature № 2</p>
+        <h2>Honesty, by design</h2>
+        <p class="section-head__sub">The rules that make the verdicts worth trusting.</p>
+      </div>
+      <div class="features__grid">
+        <div class="glass feature">
+          <span class="feature__icon">◉</span>
+          <h3 class="feature__title">Self-bought by default</h3>
+          <p>Unless marked gifted, it was paid for at full price. Gifting never buys a verdict.</p>
+        </div>
+        <div class="glass feature">
+          <span class="feature__icon">❋</span>
+          <h3 class="feature__title">Real experience only</h3>
+          <p>Worn and washed, visited and revisited, tasted twice. Then — and only then — written.</p>
+        </div>
+        <div class="glass feature">
+          <span class="feature__icon">✎</span>
+          <h3 class="feature__title">Written, not captioned</h3>
+          <p>Full reviews with story and craft on the blog — searchable long after the reel is buried.</p>
+        </div>
+        <div class="glass feature">
+          <span class="feature__icon">⟲</span>
+          <h3 class="feature__title">Corrections, loudly</h3>
+          <p>If a review gets something wrong, the correction gets the same reach as the review.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 5 · DESIGN & MATERIALS · the look of the Edit ── -->
+    <section id="materials" class="materials">
+      <div class="section-head">
+        <p class="kicker">Design &amp; materials</p>
+        <h2>The look of the Edit</h2>
+        <p class="section-head__sub">Warm ivory, golden-hour light, and the textures of desi living.</p>
+      </div>
+      <div class="materials__grid">
+        <div class="glass material-tile" data-speed="0.9">
+          <div class="material-tile__swatch swatch--brass"></div>
+          <h3>Brass &amp; clay</h3>
+          <p>Chai kettles, terracotta cups, copper trays — the warm metals and earth of every food review.</p>
+        </div>
+        <div class="glass material-tile" data-speed="1.1">
+          <div class="material-tile__swatch swatch--blockprint"></div>
+          <h3>Block-print &amp; lawn</h3>
+          <p>Khaadi textures, hand-stamped cotton and embroidered lawn — the fabrics behind fashion season.</p>
+        </div>
+        <div class="glass material-tile" data-speed="0.95">
+          <div class="material-tile__swatch swatch--marigold"></div>
+          <h3>Marigold &amp; mehndi</h3>
+          <p>Petals, henna and jhumka gold — the palette of weddings, festivals and everything celebratory.</p>
+        </div>
+        <div class="glass material-tile" data-speed="1.05">
+          <div class="material-tile__swatch swatch--paper"></div>
+          <h3>Paper &amp; ink</h3>
+          <p>The reviewer's notebook — because every verdict starts as handwritten notes at a sunlit desk.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 6 · MADE FOR THE AUDIENCE · pinned use-case gallery ── -->
+    <section id="workflow" class="workflow">
+      <div class="workflow__pin">
+        <div class="section-head section-head--left">
+          <p class="kicker">Made for you</p>
+          <h2>Whoever you are<br />in desi life.</h2>
+        </div>
+        <div id="workflow-track" class="workflow__track">
+          <article class="glass workflow-card"><span class="workflow-card__icon">🫖</span><h3>For the foodie</h3><p>Honest takes on restaurants, dhabas and home chefs — before you book the table.</p></article>
+          <article class="glass workflow-card"><span class="workflow-card__icon">🧵</span><h3>For the lawn-season shopper</h3><p>Which drops survive wearing and washing — and which coast on campaign photos.</p></article>
+          <article class="glass workflow-card"><span class="workflow-card__icon">💍</span><h3>For the bride-to-be</h3><p>Vendors, venues and mehndi artists reviewed before you pay the advance.</p></article>
+          <article class="glass workflow-card"><span class="workflow-card__icon">🏺</span><h3>For the home-maker</h3><p>Block prints, brass and bazaar finds for styling a desi home with taste.</p></article>
+          <article class="glass workflow-card"><span class="workflow-card__icon">🌍</span><h3>For the diaspora</h3><p>Authentic recommendations you can trust from oceans away — no guesswork.</p></article>
+          <article class="glass workflow-card"><span class="workflow-card__icon">📖</span><h3>For the reader</h3><p>Reviews written with story and wit — worth reading even when you're not buying.</p></article>
+        </div>
+        <div class="workflow__progress" aria-hidden="true"><span id="workflow-bar"></span></div>
+      </div>
+    </section>
+
+    <!-- ── 7 · SPECS · the review policy ── -->
+    <section id="specs" class="specs">
+      <div class="section-head">
+        <p class="kicker">Specs &amp; standards</p>
+        <h2>The review policy, in plain words</h2>
+      </div>
+      <div class="glass specs__table">
+        <div class="spec"><span class="spec__label">Verdicts</span><span class="spec__value">Worth It · Skip It · Only If…</span></div>
+        <div class="spec"><span class="spec__label">Categories</span><span class="spec__value">Food · Fashion · Beauty · Home · Weddings · Finds</span></div>
+        <div class="spec"><span class="spec__label">Funding</span><span class="spec__value">Self-bought by default</span></div>
+        <div class="spec"><span class="spec__label">Gifted items</span><span class="spec__value">Always disclosed, first line</span></div>
+        <div class="spec"><span class="spec__label">Experience</span><span class="spec__value">Real visits, real wear, real washes</span></div>
+        <div class="spec"><span class="spec__label">Edits for brands</span><span class="spec__value">Never — a Skip It stays a Skip It</span></div>
+        <div class="spec"><span class="spec__label">Corrections</span><span class="spec__value">Loud, and given equal reach</span></div>
+      </div>
+    </section>
+
+    <!-- ── 8 · PRE-ORDER CTA · the weekly edit ── -->
+    <section id="buy" class="buy">
+      <div class="glass buy__panel">
+        <svg class="paisley buy__paisley" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M40 14c-11 0-20 8.5-20 19 0 8.5 6 14.5 13 14.5 6 0 10.5-4.5 10.5-10.5 0-4.8-3.5-8.5-8-8.5-3.6 0-6 2.4-6 5.8 0 2.6 2 4.7 4.5 4.7" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+        <h2 class="buy__title">The Weekly Edit</h2>
+        <p class="buy__price"><span class="buy__amount">Free</span><span class="buy__per">· every Sunday, with your chai</span></p>
+        <ul class="buy__includes">
+          <li>The week's verdicts, in one honest read</li>
+          <li>One under-the-radar find worth knowing</li>
+          <li>A vote on what gets reviewed next</li>
+        </ul>
+        <form class="buy__form" id="subscribe-form" novalidate>
+          <input type="email" name="email" placeholder="your@email.com" aria-label="Email address" required />
+          <button type="submit" class="glass-btn glass-btn--primary">Reserve your Sunday read</button>
+        </form>
+        <p class="buy__msg" id="form-msg" role="status"></p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ── 9 · FOOTER · dissolve to dark ── -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__big">Made with chai.<br />Written with honesty.</p>
+      <div class="footer__row">
+        <a href="#home" class="nav__logo nav__logo--footer">
+          <svg class="paisley" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M40 14c-11 0-20 8.5-20 19 0 8.5 6 14.5 13 14.5 6 0 10.5-4.5 10.5-10.5 0-4.8-3.5-8.5-8-8.5-3.6 0-6 2.4-6 5.8 0 2.6 2 4.7 4.5 4.7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+          <span>The <em>Desi</em> Edit</span>
+        </a>
+        <nav class="footer__links">
+          <a href="#verdicts">Reviews</a>
+          <a href="#materials">The look</a>
+          <a href="#specs">Review policy</a>
+          <a href="#buy">Subscribe</a>
+        </nav>
+      </div>
+      <p class="footer__note">© 2026 The Desi Edit · Desi life, honestly reviewed <span lang="ur" class="urdu">— صدف</span></p>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
