@@ -1,0 +1,27 @@
+{
+  "name": "The Desi Edit",
+  "short_name": "Desi Edit",
+  "description": "Honest reviews of everything desi — food, fashion, beauty, home & weddings. Curated. Reviewed. Desi.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FBF6EE",
+  "theme_color": "#C2255C",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["lifestyle", "shopping", "food"],
+  "lang": "en-PK",
+  "dir": "ltr"
+}

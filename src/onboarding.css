@@ -1,0 +1,224 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   ONBOARDING — Multi-step category picker
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+.onboarding {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 3rem var(--pad-x);
+  position: relative;
+}
+
+/* ── Progress Bar ── */
+.onboarding__progress {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: 600px;
+  margin: 0 auto 4rem;
+  width: 100%;
+}
+
+.onboarding__progress-bar {
+  flex: 1;
+  height: 3px;
+  background: var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.onboarding__progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 3px;
+  transition: width 0.6s var(--ease-out);
+  width: 33.33%;
+}
+
+.onboarding__progress-text {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+
+/* ── Steps ── */
+.onboarding__step {
+  flex: 1;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  animation: fadeInStep 0.5s var(--ease-out);
+}
+
+.onboarding__step--active {
+  display: flex;
+}
+
+@keyframes fadeInStep {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.onboarding__content {
+  max-width: 640px;
+  text-align: center;
+}
+
+.onboarding__title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin-bottom: 1rem;
+}
+
+.onboarding__sub {
+  font-size: 1.1rem;
+  color: var(--muted);
+  margin-bottom: 3rem;
+  line-height: 1.7;
+}
+
+
+/* ── Category Chips ── */
+.onboarding__categories {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.onboarding__cat-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 2rem 1.5rem;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg);
+  cursor: pointer;
+  transition: all 0.3s var(--ease-out);
+  position: relative;
+  overflow: hidden;
+}
+
+.onboarding__cat-chip::before {
+  content: '✓';
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  font-weight: 700;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all 0.3s var(--ease-out);
+}
+
+.onboarding__cat-chip:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.onboarding__cat-chip--selected {
+  border-color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.05);
+}
+
+.onboarding__cat-chip--selected::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.onboarding__cat-icon {
+  font-size: 2.5rem;
+}
+
+.onboarding__cat-label {
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+
+/* ── Actions ── */
+.onboarding__actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.onboarding__actions .btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+
+/* ── Check Mark ── */
+.onboarding__check {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--mehndi);
+  color: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0 auto 2rem;
+  animation: checkPop 0.6s var(--ease-elastic);
+}
+
+@keyframes checkPop {
+  0% { transform: scale(0); opacity: 0; }
+  60% { transform: scale(1.2); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .onboarding {
+    padding: 2rem 1.5rem;
+  }
+  
+  .onboarding__categories {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .onboarding__actions {
+    flex-direction: column;
+  }
+  
+  .onboarding__actions .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .onboarding__categories {
+    grid-template-columns: 1fr;
+  }
+  
+  .onboarding__cat-chip {
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 1.5rem;
+  }
+  
+  .onboarding__cat-icon {
+    font-size: 2rem;
+  }
+}

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>The Desi Edit — Honest Reviews</title>
+    <link>https://thedesiedit.com</link>
+    <description>Honest reviews of everything desi — food, fashion, beauty, home &amp; weddings. Curated. Reviewed. Desi.</description>
+    <language>en-PK</language>
+    <lastBuildDate>Thu, 16 Jan 2026 12:00:00 +0500</lastBuildDate>
+    <atom:link href="https://thedesiedit.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <image>
+      <url>https://thedesiedit.com/icon-512.png</url>
+      <title>The Desi Edit</title>
+      <link>https://thedesiedit.com</link>
+    </image>
+    
+    <item>
+      <title>The Rooftop Chai Khana Everyone's Posting About</title>
+      <link>https://thedesiedit.com/reviews/article</link>
+      <description>The doodh patti is the best I've had this year — but go for the chai, not the food. Full honest review inside.</description>
+      <pubDate>Thu, 16 Jan 2026 10:00:00 +0500</pubDate>
+      <guid>https://thedesiedit.com/reviews/article</guid>
+      <category>Food &amp; Chai</category>
+    </item>
+    
+    <item>
+      <title>The Khaadi Unstitched That Actually Survives a Wash</title>
+      <link>https://thedesiedit.com/reviews/article-2</link>
+      <description>Colour held after three washes, fabric softened rather than pilled. This is how lawn should be.</description>
+      <pubDate>Wed, 15 Jan 2026 14:00:00 +0500</pubDate>
+      <guid>https://thedesiedit.com/reviews/article-2</guid>
+      <category>Fashion &amp; Lawn</category>
+    </item>
+    
+    <item>
+      <title>The Mehndi Artist Who Ghosted After the Advance</title>
+      <link>https://thedesiedit.com/reviews/article-3</link>
+      <description>Portfolio was stunning. Communication was not. Cancelled 48 hours before the event. Never again.</description>
+      <pubDate>Tue, 14 Jan 2026 16:00:00 +0500</pubDate>
+      <guid>https://thedesiedit.com/reviews/article-3</guid>
+      <category>Weddings</category>
+    </item>
+  </channel>
+</rss>

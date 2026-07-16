@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome — The Desi Edit</title>
+  <meta name="description" content="Pick your interests and get a curated reading list tailored to you." />
+  <meta name="theme-color" content="#FBF6EE" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%231F1814"/><path d="M40 14c-11 0-20 8.5-20 19 0 8.5 6 14.5 13 14.5 6 0 10.5-4.5 10.5-10.5 0-4.8-3.5-8.5-8-8.5-3.6 0-6 2.4-6 5.8 0 2.6 2 4.7 4.5 4.7" fill="none" stroke="%23E8A33D" stroke-width="4" stroke-linecap="round"/></svg>' />
+</head>
+<body>
+
+  <!-- Background -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="amb-blob amb-blob--rani"></div>
+    <div class="amb-blob amb-blob--marigold"></div>
+  </div>
+  <div class="bg-tint" aria-hidden="true"></div>
+  <svg class="grain" aria-hidden="true"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" /><feColorMatrix type="saturate" values="0" /></filter><rect width="100%" height="100%" filter="url(#noise)" /></svg>
+
+  <!-- Onboarding Container -->
+  <div class="onboarding">
+    
+    <!-- Progress -->
+    <div class="onboarding__progress">
+      <div class="onboarding__progress-bar">
+        <div class="onboarding__progress-fill" id="ob-progress-fill"></div>
+      </div>
+      <p class="onboarding__progress-text" id="ob-progress-text">Step 1 of 3</p>
+    </div>
+
+    <!-- Step 1: Welcome -->
+    <div class="onboarding__step onboarding__step--active" data-step="1">
+      <div class="onboarding__content" data-reveal>
+        <svg class="paisley" viewBox="0 0 64 64" aria-hidden="true" style="width: 64px; height: 64px; color: var(--accent); margin-bottom: 2rem;">
+          <path d="M40 14c-11 0-20 8.5-20 19 0 8.5 6 14.5 13 14.5 6 0 10.5-4.5 10.5-10.5 0-4.8-3.5-8.5-8-8.5-3.6 0-6 2.4-6 5.8 0 2.6 2 4.7 4.5 4.7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <h1 class="onboarding__title">Welcome to<br /><span class="accent-i">The Desi Edit.</span></h1>
+        <p class="onboarding__sub">Let's personalize your reading experience. Pick the categories you care about, and we'll curate your first list.</p>
+        <button class="btn btn--primary" id="ob-next-1" data-magnet>Let's begin →</button>
+      </div>
+    </div>
+
+    <!-- Step 2: Categories -->
+    <div class="onboarding__step" data-step="2">
+      <div class="onboarding__content">
+        <h2 class="onboarding__title">What interests you?</h2>
+        <p class="onboarding__sub">Pick at least 2 categories. We'll use these to curate your weekly edit.</p>
+        
+        <div class="onboarding__categories" id="ob-categories">
+          <button class="onboarding__cat-chip" data-cat="food">
+            <span class="onboarding__cat-icon">🫖</span>
+            <span class="onboarding__cat-label">Food &amp; Chai</span>
+          </button>
+          <button class="onboarding__cat-chip" data-cat="fashion">
+            <span class="onboarding__cat-icon">🧵</span>
+            <span class="onboarding__cat-label">Fashion &amp; Lawn</span>
+          </button>
+          <button class="onboarding__cat-chip" data-cat="beauty">
+            <span class="onboarding__cat-icon">💄</span>
+            <span class="onboarding__cat-label">Beauty</span>
+          </button>
+          <button class="onboarding__cat-chip" data-cat="home">
+            <span class="onboarding__cat-icon">🏺</span>
+            <span class="onboarding__cat-label">Home &amp; Bazaar</span>
+          </button>
+          <button class="onboarding__cat-chip" data-cat="weddings">
+            <span class="onboarding__cat-icon">💍</span>
+            <span class="onboarding__cat-label">Weddings</span>
+          </button>
+          <button class="onboarding__cat-chip" data-cat="finds">
+            <span class="onboarding__cat-icon">✨</span>
+            <span class="onboarding__cat-label">Finds</span>
+          </button>
+        </div>
+
+        <div class="onboarding__actions">
+          <button class="btn btn--ghost" id="ob-back-2">← Back</button>
+          <button class="btn btn--primary" id="ob-next-2" disabled data-magnet>Continue →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3: Done -->
+    <div class="onboarding__step" data-step="3">
+      <div class="onboarding__content" data-reveal>
+        <div class="onboarding__check">✓</div>
+        <h2 class="onboarding__title">You're all set.</h2>
+        <p class="onboarding__sub" id="ob-summary">We've curated your first reading list based on your interests. Check your inbox for this Sunday's edit.</p>
+        <div class="onboarding__actions" style="justify-content: center;">
+          <a href="/" class="btn btn--primary" data-magnet>Start reading →</a>
+          <a href="/reviews" class="btn btn--ghost">Browse all reviews</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+  <script type="module" src="/src/onboarding.js"></script>
+</body>
+</html>

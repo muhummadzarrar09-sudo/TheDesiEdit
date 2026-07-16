@@ -1,0 +1,189 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   SEASONAL MODE — Palette swaps for Eid / Monsoon / Shaadi / Garmi
+   Applied via body[data-season] attribute
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* ── Season Toggle Button ── */
+.season-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  background: transparent;
+  transition: all 0.3s var(--ease-out);
+}
+
+.season-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.season-toggle__icon {
+  font-size: 0.9rem;
+}
+
+/* ── Season Dropdown ── */
+.season-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 0.5rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  padding: 0.5rem;
+  min-width: 180px;
+  z-index: 100;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: all 0.3s var(--ease-out);
+}
+
+.season-dropdown--open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.season-dropdown__item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: var(--text);
+  transition: background 0.2s var(--ease-out);
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+}
+
+.season-dropdown__item:hover {
+  background: var(--surface);
+}
+
+.season-dropdown__item--active {
+  background: rgba(var(--accent-rgb), 0.08);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.season-dropdown__swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex: none;
+}
+
+
+/* ══════════════════════════════════════
+   SEASON: Garmi (Summer) — DEFAULT
+   Warm ivory, rani pink, marigold
+   ══════════════════════════════════════ */
+body[data-season="garmi"],
+body:not([data-season]) {
+  --bg: #FBF6EE;
+  --surface: #F3E9D7;
+  --accent: #C2255C;
+  --accent-deep: #9B1B4A;
+  --accent-2: #E8A33D;
+}
+
+
+/* ══════════════════════════════════════
+   SEASON: Shaadi (Wedding)
+   Deep reds, gold, rich ivory
+   ══════════════════════════════════════ */
+body[data-season="shaadi"] {
+  --bg: #FDF5E6;
+  --surface: #F5E6CC;
+  --accent: #B22222;
+  --accent-deep: #8B0000;
+  --accent-2: #DAA520;
+  --accent-rgb: 178, 34, 34;
+  --cat-weddings: #DAA520;
+}
+
+body[data-season="shaadi"] .amb-blob--rani {
+  background: rgba(178, 34, 34, 0.16);
+}
+
+body[data-season="shaadi"] .amb-blob--marigold {
+  background: rgba(218, 165, 32, 0.22);
+}
+
+
+/* ══════════════════════════════════════
+   SEASON: Eid
+   Emerald green, gold, cream
+   ══════════════════════════════════════ */
+body[data-season="eid"] {
+  --bg: #F8F5F0;
+  --surface: #EDE8E0;
+  --accent: #006B3C;
+  --accent-deep: #004D2C;
+  --accent-2: #C5A028;
+  --accent-rgb: 0, 107, 60;
+}
+
+body[data-season="eid"] .amb-blob--rani {
+  background: rgba(0, 107, 60, 0.14);
+}
+
+body[data-season="eid"] .amb-blob--marigold {
+  background: rgba(197, 160, 40, 0.2);
+}
+
+
+/* ══════════════════════════════════════
+   SEASON: Monsoon (Barsaat)
+   Cool blues, silver, soft grey
+   ══════════════════════════════════════ */
+body[data-season="monsoon"] {
+  --bg: #F0F4F8;
+  --surface: #E2E8F0;
+  --accent: #2B6CB0;
+  --accent-deep: #1A4971;
+  --accent-2: #A0AEC0;
+  --accent-rgb: 43, 108, 176;
+  --line: #CBD5E0;
+}
+
+body[data-season="monsoon"] .amb-blob--rani {
+  background: rgba(43, 108, 176, 0.14);
+}
+
+body[data-season="monsoon"] .amb-blob--marigold {
+  background: rgba(160, 174, 192, 0.2);
+}
+
+body[data-season="monsoon"] .amb-blob--mehndi {
+  background: rgba(99, 179, 237, 0.1);
+}
+
+
+/* ── Transition for season swap ── */
+body[data-season] {
+  transition: background-color 0.6s var(--ease-out), color 0.6s var(--ease-out);
+}
+
+body[data-season] .amb-blob {
+  transition: background 0.8s var(--ease-out);
+}
+
+body[data-season] .btn--primary {
+  transition: background 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
+}
