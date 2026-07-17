@@ -1,6 +1,6 @@
 # BUILD LOG — The Desi Edit (Rebrand → $100k Agency / Luxury Editorial)
 
-**Repo:** `https://github.com/sadafqutaiba/The-Desi-Edit`
+**Repo:** `https://github.com/muhummadzarrar09-sudo/TheDesiEdit`
 **Stack:** Vite + GSAP + ScrollTrigger + Lenis + vanilla HTML/CSS/JS
 **Direction locked via Q&A:**
 
