@@ -1,43 +1,73 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>The Desi Edit — Honest Reviews</title>
+    <title>The Desi Edit</title>
     <link>https://thedesiedit.com</link>
-    <description>Honest reviews of everything desi — food, fashion, beauty, home &amp; weddings. Curated. Reviewed. Desi.</description>
-    <language>en-PK</language>
-    <lastBuildDate>Thu, 16 Jan 2026 12:00:00 +0500</lastBuildDate>
-    <atom:link href="https://thedesiedit.com/rss.xml" rel="self" type="application/rss+xml"/>
-    <image>
-      <url>https://thedesiedit.com/icon-512.png</url>
-      <title>The Desi Edit</title>
-      <link>https://thedesiedit.com</link>
-    </image>
-    
+    <description>Desi life, honestly reviewed. Food, fashion, beauty, home, weddings and finds — every verdict clear.</description>
+    <language>en-pk</language>
+    <atom:link href="https://thedesiedit.com/rss.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>The Rooftop Chai Khana Everyone's Posting About</title>
-      <link>https://thedesiedit.com/reviews/article</link>
-      <description>The doodh patti is the best I've had this year — but go for the chai, not the food. Full honest review inside.</description>
-      <pubDate>Thu, 16 Jan 2026 10:00:00 +0500</pubDate>
-      <guid>https://thedesiedit.com/reviews/article</guid>
+      <title>The rooftop chai khana everyone's posting about — is it actually worth the hype?</title>
+      <link>https://thedesiedit.com/reviews/article?slug=rooftop-chai-khana</link>
+      <guid>https://thedesiedit.com/reviews/article?slug=rooftop-chai-khana</guid>
+      <description>The doodh patti is the best I've had this year — rich, cardamom-forward, served in a proper cup. But go for the chai, not the food. Verdict: ✓ Worth It</description>
       <category>Food &amp; Chai</category>
     </item>
-    
     <item>
-      <title>The Khaadi Unstitched That Actually Survives a Wash</title>
-      <link>https://thedesiedit.com/reviews/article-2</link>
-      <description>Colour held after three washes, fabric softened rather than pilled. This is how lawn should be.</description>
-      <pubDate>Wed, 15 Jan 2026 14:00:00 +0500</pubDate>
-      <guid>https://thedesiedit.com/reviews/article-2</guid>
+      <title>That viral lawn collection — the unstitched truth</title>
+      <link>https://thedesiedit.com/reviews/article?slug=viral-lawn-unstitched-truth</link>
+      <guid>https://thedesiedit.com/reviews/article?slug=viral-lawn-unstitched-truth</guid>
+      <description>The campaign photos are stunning. The fabric creased before I finished unfolding it. Verdict: ✕ Skip It</description>
       <category>Fashion &amp; Lawn</category>
     </item>
-    
     <item>
-      <title>The Mehndi Artist Who Ghosted After the Advance</title>
-      <link>https://thedesiedit.com/reviews/article-3</link>
-      <description>Portfolio was stunning. Communication was not. Cancelled 48 hours before the event. Never again.</description>
-      <pubDate>Tue, 14 Jan 2026 16:00:00 +0500</pubDate>
-      <guid>https://thedesiedit.com/reviews/article-3</guid>
+      <title>The kohl that claims it won't smudge through a shaadi</title>
+      <link>https://thedesiedit.com/reviews/article?slug=kohl-that-survives-shaadi</link>
+      <guid>https://thedesiedit.com/reviews/article?slug=kohl-that-survives-shaadi</guid>
+      <description>It mostly doesn't — for about six hours. Lovely for daily wear; risky for a full wedding day. Verdict: ～ Only If…</description>
+      <category>Beauty</category>
+    </item>
+    <item>
+      <title>The biryani that lives up to its Instagram fame</title>
+      <link>https://thedesiedit.com/reviews/article?slug=biryani-instagram-fame</link>
+      <guid>https://thedesiedit.com/reviews/article?slug=biryani-instagram-fame</guid>
+      <description>Three-hour slow cook, proper bone-in chicken, and rice that actually has flavour. Verdict: ✓ Worth It</description>
+      <category>Food &amp; Chai</category>
+    </item>
+    <item>
+      <title>The mehndi artist who ghosted after the advance</title>
+      <link>https://thedesiedit.com/reviews/article?slug=mehndi-artist-ghosted</link>
+      <guid>https://thedesiedit.com/reviews/article?slug=mehndi-artist-ghosted</guid>
+      <description>Portfolio was stunning. Communication was not. Cancelled 48 hours before the event. Verdict: ✕ Skip It</description>
       <category>Weddings</category>
+    </item>
+    <item>
+      <title>The brass tray from Liberty Market that patinas beautifully</title>
+      <link>https://thedesiedit.com/reviews/article?slug=brass-tray-liberty-market</link>
+      <guid>https://thedesiedit.com/reviews/article?slug=brass-tray-liberty-market</guid>
+      <description>Six months in and it's only gotten better. Anchors a whole tablescape. Verdict: ✓ Worth It</description>
+      <category>Home &amp; Bazaar</category>
+    </item>
+    <item>
+      <title>The Khaadi unstitched that actually survives a wash</title>
+      <link>https://thedesiedit.com/reviews/article?slug=khaadi-survives-wash</link>
+      <guid>https://thedesiedit.com/reviews/article?slug=khaadi-survives-wash</guid>
+      <description>Colour held after three washes, fabric softened rather than pilled. This is how lawn should be. Verdict: ✓ Worth It</description>
+      <category>Fashion &amp; Lawn</category>
+    </item>
+    <item>
+      <title>The hidden Islamabad bookstore with first-edition Faiz</title>
+      <link>https://thedesiedit.com/reviews/article?slug=hidden-bookstore-f7</link>
+      <guid>https://thedesiedit.com/reviews/article?slug=hidden-bookstore-f7</guid>
+      <description>Tucked behind a pharmacy in F-7. The owner knows every spine. Bring cash and an empty bag. Verdict: ✓ Worth It</description>
+      <category>Finds</category>
+    </item>
+    <item>
+      <title>The Rs. 800 lipstick that outlasts a 12-hour shaadi</title>
+      <link>https://thedesiedit.com/reviews/article?slug=800-lipstick-12-hour-shaadi</link>
+      <guid>https://thedesiedit.com/reviews/article?slug=800-lipstick-12-hour-shaadi</guid>
+      <description>Matte finish, zero transfer, and didn't dry my lips into the Sahara. Verdict: ✓ Worth It</description>
+      <category>Beauty</category>
     </item>
   </channel>
 </rss>

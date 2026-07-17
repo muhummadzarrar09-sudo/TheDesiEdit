@@ -1,0 +1,32 @@
+# ── Dependencies ──
+node_modules/
+
+# ── Build output ──
+dist/
+
+# ── Logs ──
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ── Environment / secrets ──
+.env
+.env.*
+!.env.example
+
+# ── Editor / OS noise ──
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── Tooling caches ──
+.cache/
+.eslintcache
+*.tsbuildinfo
+
+# ── Generated media (optional: uncomment if you don't want heavy assets in git) ──
+# public/bg.mp4

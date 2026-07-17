@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colophon — The Desi Edit</title>
+  <meta name="description" content="How The Desi Edit is made — the typefaces, palette, motion system, and stack behind the warm ivory editorial." />
+  <meta name="theme-color" content="#FBF6EE" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%231F1814"/><path d="M40 14c-11 0-20 8.5-20 19 0 8.5 6 14.5 13 14.5 6 0 10.5-4.5 10.5-10.5 0-4.8-3.5-8.5-8-8.5-3.6 0-6 2.4-6 5.8 0 2.6 2 4.7 4.5 4.7" fill="none" stroke="%23E8A33D" stroke-width="4" stroke-linecap="round"/></svg>' />
+  <noscript><style>[data-reveal],[data-reveal-stagger]>*{opacity:1 !important;transform:none !important}</style></noscript>
+</head>
+<body>
+
+  <!-- Background -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="amb-blob amb-blob--rani"></div>
+    <div class="amb-blob amb-blob--marigold"></div>
+    <div class="amb-blob amb-blob--mehndi"></div>
+  </div>
+  <div class="bg-tint" aria-hidden="true"></div>
+  <svg class="grain" aria-hidden="true"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" /><feColorMatrix type="saturate" values="0" /></filter><rect width="100%" height="100%" filter="url(#noise)" /></svg>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
+
+  <!-- Nav -->
+  <header class="nav" id="nav">
+    <a href="/" class="nav__logo">
+      <svg class="paisley" viewBox="0 0 64 64" aria-hidden="true"><path d="M40 14c-11 0-20 8.5-20 19 0 8.5 6 14.5 13 14.5 6 0 10.5-4.5 10.5-10.5 0-4.8-3.5-8.5-8-8.5-3.6 0-6 2.4-6 5.8 0 2.6 2 4.7 4.5 4.7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+      <span>The <em>Desi</em> Edit</span>
+    </a>
+    <nav class="nav__links">
+      <a href="/reviews">Reviews</a>
+      <a href="/#materials">The Look</a>
+      <a href="/#manifesto">Manifesto</a>
+      <a href="/login" class="btn btn--ghost btn--small">Sign In</a>
+      <a href="/#cta" class="btn btn--primary btn--small" data-magnet>Subscribe</a>
+    </nav>
+  </header>
+
+  <div id="page">
+
+    <!-- Page Header -->
+    <div class="page-header" data-reveal>
+      <span class="page-header__chapter" aria-hidden="true">Col</span>
+      <p class="page-header__kicker">Colophon</p>
+      <h1 class="page-header__title">How the Edit<br />is made.</h1>
+      <p class="page-header__sub">The typefaces, palette, motion system and stack — because good reviews about materials should hold themselves to the same standard.</p>
+    </div>
+
+    <!-- Typography -->
+    <section class="static-section" data-reveal>
+      <p class="kicker">Typography</p>
+      <h2>Four voices, one conversation.</h2>
+      <div class="static-grid" data-reveal-stagger>
+        <div class="paper static-card">
+          <p class="static-card__spec" style="font-family: var(--font-head);">Fraunces Aa</p>
+          <h3>Fraunces</h3>
+          <p>Display and headlines. A wonkish old-style serif with optical sizing — dressed up for chapter titles and the giant hero lockup.</p>
+        </div>
+        <div class="paper static-card">
+          <p class="static-card__spec" style="font-family: var(--font);">Lora Aa</p>
+          <h3>Lora</h3>
+          <p>Body text. A balanced contemporary serif with calligraphic roots — the voice of the reviews themselves.</p>
+        </div>
+        <div class="paper static-card">
+          <p class="static-card__spec" style="font-family: var(--font-ui);">Inter Aa</p>
+          <h3>Inter</h3>
+          <p>Interface. Kickers, chips, buttons, meta strips — wherever the page is talking to you rather than telling a story.</p>
+        </div>
+        <div class="paper static-card">
+          <p class="static-card__spec" style="font-family: var(--font-urdu);" lang="ur">اردو</p>
+          <h3>Noto Nastaliq Urdu</h3>
+          <p>Accents only — watermarks, seals, cursor labels and signatures. <span lang="ur" class="urdu">سچی بات</span> deserves its own script.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Palette -->
+    <section class="static-section" data-reveal>
+      <p class="kicker">Palette</p>
+      <h2>Warm ivory, rani pink, golden hour.</h2>
+      <div class="colophon__swatches" data-reveal-stagger>
+        <div class="colophon__swatch"><span class="colophon__chip" style="background:#FBF6EE;"></span><strong>Warm Ivory</strong><code>#FBF6EE</code></div>
+        <div class="colophon__swatch"><span class="colophon__chip" style="background:#F3E9D7;"></span><strong>Chai Cream</strong><code>#F3E9D7</code></div>
+        <div class="colophon__swatch"><span class="colophon__chip" style="background:#1F1814;"></span><strong>Kohl</strong><code>#1F1814</code></div>
+        <div class="colophon__swatch"><span class="colophon__chip" style="background:#C2255C;"></span><strong>Rani Pink</strong><code>#C2255C</code></div>
+        <div class="colophon__swatch"><span class="colophon__chip" style="background:#9B1B4A;"></span><strong>Deep Rani</strong><code>#9B1B4A</code></div>
+        <div class="colophon__swatch"><span class="colophon__chip" style="background:#E8A33D;"></span><strong>Marigold</strong><code>#E8A33D</code></div>
+        <div class="colophon__swatch"><span class="colophon__chip" style="background:#4A6741;"></span><strong>Mehndi</strong><code>#4A6741</code></div>
+        <div class="colophon__swatch"><span class="colophon__chip" style="background:#4A5899;"></span><strong>Indigo (Finds)</strong><code>#4A5899</code></div>
+      </div>
+      <p class="static-note">The palette reroots itself seasonally — Garmi, Shaadi, Eid and Barsaat modes swap the CSS custom properties live from the nav toggle.</p>
+    </section>
+
+    <!-- Stack -->
+    <section class="static-section" data-reveal>
+      <p class="kicker">Stack &amp; Motion</p>
+      <h2>No framework. Full frame rate.</h2>
+      <div class="static-manifesto" data-reveal-stagger>
+        <div class="manifesto__item"><span class="manifesto__label">Build</span><span class="manifesto__value">Vite multi-page app, vanilla ES modules — no framework tax</span><span class="manifesto__num">01</span></div>
+        <div class="manifesto__item"><span class="manifesto__label">Motion</span><span class="manifesto__value">GSAP 3 + ScrollTrigger, one scrub constant, pinned scenes</span><span class="manifesto__num">02</span></div>
+        <div class="manifesto__item"><span class="manifesto__label">Scroll</span><span class="manifesto__value">Lenis smooth scroll, custom scrollbar, reading progress</span><span class="manifesto__num">03</span></div>
+        <div class="manifesto__item"><span class="manifesto__label">Surfaces</span><span class="manifesto__value">3-tier system — paper, ink, glass (nav only). 6 shadow tiers</span><span class="manifesto__num">04</span></div>
+        <div class="manifesto__item"><span class="manifesto__label">Accessibility</span><span class="manifesto__value">Reduced-motion paths for every animation, skip links, aria-first</span><span class="manifesto__num">05</span></div>
+        <div class="manifesto__item"><span class="manifesto__label">Chrome</span><span class="manifesto__value">SVG line-art iconography only — no emoji in the interface</span><span class="manifesto__num">06</span></div>
+      </div>
+    </section>
+
+    <section class="static-cta" data-reveal>
+      <h2>Enough about us.</h2>
+      <p>The reviews are the point. Go read them.</p>
+      <div class="onboarding__actions" style="justify-content: center;">
+        <a href="/reviews" class="btn btn--primary" data-magnet>Browse reviews →</a>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__signoff">Made with chai.<br />Written with <em>honesty.</em></p>
+      <div class="footer__bottom">
+        <span>© 2026 The Desi Edit — <span lang="ur" class="urdu">صدف</span></span>
+        <span class="footer__colophon">Set in Fraunces &amp; Lora</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/site-core.js"></script>
+  <script type="module" src="/src/pages.js"></script>
+</body>
+</html>

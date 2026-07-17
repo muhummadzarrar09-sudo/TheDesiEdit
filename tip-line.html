@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Send a Tip — The Desi Edit</title>
+  <meta name="description" content="Know a place, product or vendor that deserves an honest verdict? Send a tip to The Desi Edit's review desk." />
+  <meta name="theme-color" content="#FBF6EE" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%231F1814"/><path d="M40 14c-11 0-20 8.5-20 19 0 8.5 6 14.5 13 14.5 6 0 10.5-4.5 10.5-10.5 0-4.8-3.5-8.5-8-8.5-3.6 0-6 2.4-6 5.8 0 2.6 2 4.7 4.5 4.7" fill="none" stroke="%23E8A33D" stroke-width="4" stroke-linecap="round"/></svg>' />
+  <noscript><style>[data-reveal],[data-reveal-stagger]>*{opacity:1 !important;transform:none !important}</style></noscript>
+</head>
+<body>
+
+  <!-- Background -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="amb-blob amb-blob--rani"></div>
+    <div class="amb-blob amb-blob--marigold"></div>
+    <div class="amb-blob amb-blob--mehndi"></div>
+  </div>
+  <div class="bg-tint" aria-hidden="true"></div>
+  <svg class="grain" aria-hidden="true"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" /><feColorMatrix type="saturate" values="0" /></filter><rect width="100%" height="100%" filter="url(#noise)" /></svg>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
+
+  <!-- Nav -->
+  <header class="nav" id="nav">
+    <a href="/" class="nav__logo">
+      <svg class="paisley" viewBox="0 0 64 64" aria-hidden="true"><path d="M40 14c-11 0-20 8.5-20 19 0 8.5 6 14.5 13 14.5 6 0 10.5-4.5 10.5-10.5 0-4.8-3.5-8.5-8-8.5-3.6 0-6 2.4-6 5.8 0 2.6 2 4.7 4.5 4.7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+      <span>The <em>Desi</em> Edit</span>
+    </a>
+    <nav class="nav__links">
+      <a href="/reviews">Reviews</a>
+      <a href="/#materials">The Look</a>
+      <a href="/#manifesto">Manifesto</a>
+      <a href="/login" class="btn btn--ghost btn--small">Sign In</a>
+      <a href="/#cta" class="btn btn--primary btn--small" data-magnet>Subscribe</a>
+    </nav>
+  </header>
+
+  <div id="page">
+
+    <!-- Page Header -->
+    <div class="page-header" data-reveal>
+      <span class="page-header__chapter" aria-hidden="true">Tip</span>
+      <p class="page-header__kicker">The Tip Line</p>
+      <h1 class="page-header__title">Seen something<br />worth a verdict?</h1>
+      <p class="page-header__sub">The rooftop everyone's hyping, the lawn drop that smells fishy, the vendor who ghosted your cousin — if it deserves an honest review, the desk wants to know.</p>
+    </div>
+
+    <!-- Tip Form -->
+    <section class="static-section static-section--narrow" data-reveal>
+      <form class="tip-form" id="tip-form" novalidate>
+        <div class="auth__field">
+          <label for="tip-name">Your name <span class="tip-form__hint">(optional)</span></label>
+          <input type="text" id="tip-name" name="name" placeholder="Anonymous is fine" />
+        </div>
+        <div class="auth__field">
+          <label for="tip-category">Category</label>
+          <select id="tip-category" name="category" required>
+            <option value="" disabled selected>Pick one…</option>
+            <option>Food &amp; Chai</option>
+            <option>Fashion &amp; Lawn</option>
+            <option>Beauty</option>
+            <option>Home &amp; Bazaar</option>
+            <option>Weddings</option>
+            <option>Finds</option>
+          </select>
+        </div>
+        <div class="auth__field">
+          <label for="tip-subject">What should we review?</label>
+          <input type="text" id="tip-subject" name="subject" placeholder="The chai khana / lawn drop / mehndi artist…" required />
+        </div>
+        <div class="auth__field">
+          <label for="tip-details">Why does it deserve a verdict?</label>
+          <textarea id="tip-details" name="details" rows="5" placeholder="What happened, what it cost, what the hype says vs. what you experienced…" required></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary" style="width: 100%;" data-magnet>Send the tip →</button>
+        <p class="cta__msg" id="tip-msg" role="status"></p>
+        <p class="static-note" style="text-align: center;">Opens your email app with everything pre-filled — tips reach the desk at <strong>hello@thedesiedit.com</strong>. Not every tip becomes a review, but every tip gets read.</p>
+      </form>
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__signoff">Made with chai.<br />Written with <em>honesty.</em></p>
+      <div class="footer__bottom">
+        <span>© 2026 The Desi Edit — <span lang="ur" class="urdu">صدف</span></span>
+        <span class="footer__colophon">Set in Fraunces &amp; Lora</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/site-core.js"></script>
+  <script type="module" src="/src/pages.js"></script>
+</body>
+</html>

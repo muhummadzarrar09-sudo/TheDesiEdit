@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%231F1814"/><path d="M40 14c-11 0-20 8.5-20 19 0 8.5 6 14.5 13 14.5 6 0 10.5-4.5 10.5-10.5 0-4.8-3.5-8.5-8-8.5-3.6 0-6 2.4-6 5.8 0 2.6 2 4.7 4.5 4.7" fill="none" stroke="%23E8A33D" stroke-width="4" stroke-linecap="round"/></svg>' />
+  <noscript><style>[data-reveal],[data-reveal-stagger]>*{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body>
 
@@ -49,7 +50,7 @@
       <p class="page-header__sub">All bought with our own money. All tested in real life. All ending in a verdict you can act on. Filter by category, read the full review, and decide for yourself.</p>
     </div>
 
-    <!-- Filters -->
+    <!-- Filters + Search -->
     <div class="archive__filters" data-reveal>
       <button class="filter-chip filter-chip--active" data-filter="all">All Verdicts</button>
       <button class="filter-chip filter-chip--food" data-filter="food">Food &amp; Chai</button>
@@ -57,13 +58,22 @@
       <button class="filter-chip filter-chip--beauty" data-filter="beauty">Beauty</button>
       <button class="filter-chip filter-chip--home" data-filter="home">Home &amp; Bazaar</button>
       <button class="filter-chip filter-chip--weddings" data-filter="weddings">Weddings</button>
+      <button class="filter-chip filter-chip--finds" data-filter="finds">Finds</button>
+      <input
+        type="search"
+        id="archive-search"
+        class="archive__search"
+        placeholder="Search verdicts…"
+        aria-label="Search reviews"
+        autocomplete="off" />
+      <p class="archive__no-results" id="archive-no-results" hidden>No verdicts match that search. Try a different word?</p>
     </div>
 
     <!-- Archive Grid -->
-    <div class="archive__grid" data-reveal-stagger style="padding-bottom: 12vh;">
+    <div class="archive__grid" data-reveal-stagger>
 
       <!-- Featured -->
-      <a href="/reviews/article" class="paper archive__card archive__card--featured" data-tilt data-category="food">
+      <a href="/reviews/article?slug=rooftop-chai-khana" class="paper archive__card archive__card--featured" data-tilt data-category="food">
         <div class="archive__card-img" style="background-image: url('/images/review-chai-khana.jpg')">
           <span class="archive__card-number">Issue № 047 · Featured</span>
         </div>
@@ -84,7 +94,7 @@
       </a>
 
       <!-- Card 2 -->
-      <a href="/reviews/article" class="paper archive__card" data-tilt data-category="fashion">
+      <a href="/reviews/article?slug=viral-lawn-unstitched-truth" class="paper archive__card" data-tilt data-category="fashion">
         <div class="archive__card-img" style="background-image: url('/images/hero-fabric.jpg')">
           <span class="archive__card-number">Issue № 046</span>
         </div>
@@ -102,7 +112,7 @@
       </a>
 
       <!-- Card 3 -->
-      <a href="/reviews/article" class="paper archive__card" data-tilt data-category="beauty">
+      <a href="/reviews/article?slug=kohl-that-survives-shaadi" class="paper archive__card" data-tilt data-category="beauty">
         <div class="archive__card-img" style="background: linear-gradient(135deg, #D4557F, #e8a0b8)">
           <span class="archive__card-number">Issue № 045</span>
         </div>
@@ -120,7 +130,7 @@
       </a>
 
       <!-- Card 4 -->
-      <a href="/reviews/article" class="paper archive__card" data-tilt data-category="food">
+      <a href="/reviews/article?slug=biryani-instagram-fame" class="paper archive__card" data-tilt data-category="food">
         <div class="archive__card-img" style="background-image: url('/images/hero-chai.jpg')">
           <span class="archive__card-number">Issue № 044</span>
         </div>
@@ -138,7 +148,7 @@
       </a>
 
       <!-- Card 5 -->
-      <a href="/reviews/article" class="paper archive__card" data-tilt data-category="weddings">
+      <a href="/reviews/article?slug=mehndi-artist-ghosted" class="paper archive__card" data-tilt data-category="weddings">
         <div class="archive__card-img" style="background-image: url('/images/hero-wedding.jpg')">
           <span class="archive__card-number">Issue № 043</span>
         </div>
@@ -156,7 +166,7 @@
       </a>
 
       <!-- Card 6 -->
-      <a href="/reviews/article" class="paper archive__card" data-tilt data-category="home">
+      <a href="/reviews/article?slug=brass-tray-liberty-market" class="paper archive__card" data-tilt data-category="home">
         <div class="archive__card-img" style="background: linear-gradient(135deg, #8a5a34, #d9a566)">
           <span class="archive__card-number">Issue № 042</span>
         </div>
@@ -174,7 +184,7 @@
       </a>
 
       <!-- Card 7 -->
-      <a href="/reviews/article" class="paper archive__card" data-tilt data-category="fashion">
+      <a href="/reviews/article?slug=khaadi-survives-wash" class="paper archive__card" data-tilt data-category="fashion">
         <div class="archive__card-img" style="background: linear-gradient(135deg, #C2255C, #e8a0b8)">
           <span class="archive__card-number">Issue № 041</span>
         </div>
@@ -192,7 +202,7 @@
       </a>
 
       <!-- Card 8 -->
-      <a href="/reviews/article" class="paper archive__card" data-tilt data-category="beauty">
+      <a href="/reviews/article?slug=800-lipstick-12-hour-shaadi" class="paper archive__card" data-tilt data-category="beauty">
         <div class="archive__card-img" style="background: linear-gradient(135deg, #9B1B4A, #d4557f)">
           <span class="archive__card-number">Issue № 040</span>
         </div>
@@ -203,6 +213,24 @@
         </div>
         <h3>The Rs. 800 lipstick that outlasts a 12-hour shaadi</h3>
         <p>Matte finish, zero transfer, didn't dry my lips into the Sahara.</p>
+        <div class="archive__card-footer">
+          <span class="verdict verdict--worth">✓ Worth It</span>
+          <span class="stars">★★★★★</span>
+        </div>
+      </a>
+
+      <!-- Card 9 -->
+      <a href="/reviews/article?slug=hidden-bookstore-f7" class="paper archive__card" data-tilt data-category="finds">
+        <div class="archive__card-img" style="background: linear-gradient(135deg, #4A5899, #8b93c9)">
+          <span class="archive__card-number">Issue № 039</span>
+        </div>
+        <div class="archive__card-meta">
+          <span class="chip">Finds</span>
+          <span>·</span>
+          <span>4 min</span>
+        </div>
+        <h3>The hidden Islamabad bookstore with first-edition Faiz</h3>
+        <p>Tucked behind a pharmacy in F-7. The owner knows every spine.</p>
         <div class="archive__card-footer">
           <span class="verdict verdict--worth">✓ Worth It</span>
           <span class="stars">★★★★★</span>
@@ -224,7 +252,7 @@
     </div>
   </footer>
 
-  <script type="module" src="/src/main.js"></script>
+  <script type="module" src="/src/site-core.js"></script>
   <script type="module" src="/src/pages.js"></script>
 </body>
 </html>

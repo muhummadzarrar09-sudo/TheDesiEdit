@@ -48,11 +48,15 @@ if (back2) {
 const next2 = document.getElementById('ob-next-2');
 if (next2) {
   next2.addEventListener('click', () => {
+    // Persist interests (Phase 3: local profile, Phase 7: account sync)
+    localStorage.setItem('tde-interests', JSON.stringify(Array.from(selectedCategories)));
+    localStorage.setItem('tde-onboarded', 'true');
+
     // Build summary
     const summary = document.getElementById('ob-summary');
     const cats = Array.from(selectedCategories).join(', ');
-    summary.textContent = `Based on your interests in ${cats}, we've curated your first reading list. Check your inbox for this Sunday's edit.`;
-    
+    summary.textContent = `Based on your interests in ${cats}, your reading list is ready. The first Weekly Edit lands this Sunday.`;
+
     goToStep(3);
   });
 }

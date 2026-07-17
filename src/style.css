@@ -75,7 +75,7 @@ h1, h2, h3, h4 {
   letter-spacing: -0.02em;
 }
 
-.display { font-size: clamp(3.2rem, 8vw, 7rem); font-weight: 700; }
+.display { font-size: clamp(3.2rem, 8vw, 7rem); font-weight: 600; }
 h1 { font-size: clamp(2.4rem, 5vw, 4rem); }
 h2 { font-size: clamp(1.9rem, 4.4vw, 3rem); }
 h3 { font-size: clamp(1.3rem, 2.2vw, 1.8rem); }
@@ -541,37 +541,41 @@ section {
   z-index: 2;
 }
 
+/* Hero kicker: unified with the global .kicker system (Phase 2) — only spacing differs */
 .hero__kicker {
-  font-family: var(--font-ui);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--muted);
   margin-bottom: 1.5rem;
 }
 
 .hero__title {
   font-size: clamp(3.2rem, 8vw, 7rem);
-  font-weight: 700;
+  font-weight: 600; /* Phase 2: single display weight across all headings */
   letter-spacing: -0.03em;
   line-height: 1.05;
   margin-bottom: 0.5rem;
 }
 
+/* Kinetic word slot — masked cycle (Phase 2 rework).
+   JS sizes the slot to the widest word so "reviewed." never overlaps it. */
 .hero__word-cycle {
   display: inline-block;
+  position: relative;
+  overflow: hidden;
+  vertical-align: bottom;
+  height: 1.14em; /* fallback until JS measures real metrics incl. descenders */
+  min-width: 1ch;
   color: var(--accent);
   font-style: italic;
-  position: relative;
-  min-width: 200px;
 }
 
 .hero__word {
   position: absolute;
   left: 0;
+  top: 0;
+  display: inline-block;
+  white-space: nowrap;
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(110%);
+  will-change: transform;
 }
 
 .hero__word--active {
@@ -1142,55 +1146,6 @@ section {
   line-height: 1.6;
 }
 
-/* ── Press Strip ── */
-.press {
-  padding: 6vh var(--pad-x);
-  text-align: center;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.press__label {
-  font-family: var(--font-ui);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 2rem;
-}
-
-.press__list {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 3rem;
-  flex-wrap: wrap;
-  font-family: var(--font-head);
-  font-size: 1.3rem;
-  font-weight: 500;
-  color: var(--muted);
-  opacity: 0.5;
-  transition: opacity 0.3s var(--ease-out);
-}
-
-.press__list:hover {
-  opacity: 0.8;
-}
-
-.press__item {
-  transition: color 0.3s var(--ease-out);
-}
-
-.press__item:hover {
-  color: var(--text);
-}
-
-.press__sep {
-  color: var(--accent);
-  font-size: 0.875rem;
-}
-
 /* ── Workflow Gallery (Pinned) ── */
 .workflow { 
   padding: 0 var(--pad-x); 
@@ -1562,6 +1517,14 @@ section {
 }
 
 /* ── Custom Cursor ── */
+/* Hide the native cursor wherever the kohl cursor is active (Phase 2) —
+   form fields keep their normal I-beam. */
+@media (hover: hover) and (pointer: fine) {
+  .has-custom-cursor,
+  .has-custom-cursor * { cursor: none; }
+  .has-custom-cursor :is(input, textarea, select) { cursor: auto; }
+}
+
 .cursor-dot,
 .cursor-ring {
   position: fixed;
@@ -1668,6 +1631,9 @@ section {
   background: radial-gradient(ellipse at center, transparent 40%, rgba(42, 33, 28, 0.15) 100%);
 }
 
+/* ── Utilities ── */
+.mt-1 { margin-top: 1rem; }
+
 /* ── Reveal Animations ── */
 [data-reveal] {
   opacity: 0;
@@ -1754,11 +1720,6 @@ section {
   
   .cta__form {
     flex-direction: column;
-  }
-  
-  .press__list {
-    gap: 1.5rem;
-    font-size: 1rem;
   }
   
   .footer__bottom {

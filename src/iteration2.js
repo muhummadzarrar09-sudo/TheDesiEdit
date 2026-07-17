@@ -1,44 +1,49 @@
 /* ═══════════════════════════════════════════════════════════════════════════════
-   ITERATION 2 — Preloader · Sound Design · Enhanced Reveals
+   ITERATION 2 — Preloader · Sound Design
+   (the dead parallel reveal system was retired in Phase 2)
    ═══════════════════════════════════════════════════════════════════════════════ */
 
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-/* ── Wax Seal Preloader ── */
+/* ── Wax Seal Preloader (Phase 3.5) ── *
+ * Plays on EVERY landing load — it's the brand's signature moment and
+ * hard refreshes must show it. Returns a Promise that resolves when the
+ * seal has fully lifted; landing.js gates the hero entrance on it.
+ */
 function initPreloader() {
   const preloader = document.getElementById("preloader");
-  if (!preloader) return;
-  
-  // Session-only: skip if already seen this session
-  if (sessionStorage.getItem("desi-edit-seen-preloader")) {
-    preloader.classList.add("preloader--done");
-    setTimeout(() => preloader.remove(), 100);
-    return;
+  if (!preloader) return Promise.resolve();
+
+  // Reduced-motion users never see it (CSS hides it, JS skips the gate)
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    preloader.remove();
+    return Promise.resolve();
   }
-  
+
   // Prevent scroll during preloader
   document.body.style.overflow = "hidden";
-  
-  // Animation sequence
-  setTimeout(() => {
-    preloader.classList.add("preloader--animate");
-  }, 100);
-  
-  // Crack open after 1.4s
-  setTimeout(() => {
-    preloader.classList.add("preloader--cracking");
-  }, 1400);
-  
-  // Fade out after 1.8s
-  setTimeout(() => {
-    preloader.classList.add("preloader--done");
-    document.body.style.overflow = "";
-    sessionStorage.setItem("desi-edit-seen-preloader", "true");
-    
-    // Remove from DOM after transition
-    setTimeout(() => preloader.remove(), 600);
-  }, 1800);
+
+  return new Promise((resolve) => {
+    // Wax drop + paisley draw-in + brand block stagger
+    setTimeout(() => {
+      preloader.classList.add("preloader--animate");
+    }, 100);
+
+    // Crack open once the brand block has landed (~1.5s)
+    setTimeout(() => {
+      preloader.classList.add("preloader--cracking");
+    }, 1500);
+
+    // Fade the whole overlay
+    setTimeout(() => {
+      preloader.classList.add("preloader--done");
+      document.body.style.overflow = "";
+
+      // Remove from DOM after the fade, THEN let the hero enter
+      setTimeout(() => {
+        preloader.remove();
+        resolve();
+      }, 550);
+    }, 1950);
+  });
 }
 
 
@@ -220,60 +225,6 @@ function initSoundToggle(soundSystem) {
 }
 
 
-/* ── Enhanced Reveal Choreography ── */
-function initEnhancedReveals() {
-  // Line-by-line heading reveals
-  document.querySelectorAll("[data-reveal-lines]").forEach((container) => {
-    const children = container.children;
-    gsap.to(children, {
-      opacity: 1,
-      y: 0,
-      duration: 0.8,
-      ease: "power3.out",
-      stagger: 0.08,
-      scrollTrigger: { trigger: container, start: "top 85%", once: true },
-    });
-  });
-  
-  // Scale-up reveals
-  document.querySelectorAll("[data-reveal-scale]").forEach((el) => {
-    gsap.to(el, {
-      opacity: 1,
-      scale: 1,
-      duration: 1,
-      ease: "power3.out",
-      scrollTrigger: { trigger: el, start: "top 85%", once: true },
-    });
-  });
-  
-  // Curtain reveals
-  document.querySelectorAll("[data-reveal-curtain]").forEach((el) => {
-    gsap.to(el, {
-      clipPath: "inset(0 0% 0 0)",
-      duration: 1.2,
-      ease: "power3.inOut",
-      scrollTrigger: { trigger: el, start: "top 80%", once: true },
-    });
-  });
-  
-  // Directional staggers
-  ["up", "down", "left", "right"].forEach((dir) => {
-    document.querySelectorAll(`[data-reveal-stagger-${dir}]`).forEach((container) => {
-      const children = container.children;
-      gsap.to(children, {
-        opacity: 1,
-        x: 0,
-        y: 0,
-        duration: 0.8,
-        ease: "power3.out",
-        stagger: 0.1,
-        scrollTrigger: { trigger: container, start: "top 85%", once: true },
-      });
-    });
-  });
-}
-
-
 /* ── Sound Triggers on Interactions ── */
 function initSoundTriggers(soundSystem) {
   // Typewriter on CTA hover
@@ -310,16 +261,19 @@ function initSoundTriggers(soundSystem) {
 }
 
 
-/* ── Export ── */
+/* ── Export ── *
+ * Returns the preloader-completion promise so callers can gate entrance
+ * choreography on it. The dead [data-reveal-*] system was retired in
+ * Phase 2 — site-core's [data-reveal] is the one reveal system.
+ */
 export function initIteration2(lenis) {
-  // Preloader
-  initPreloader();
-  
+  // Preloader (resolves when the seal has fully lifted)
+  const ready = initPreloader();
+
   // Sound system
   const soundSystem = new SoundSystem();
   initSoundToggle(soundSystem);
   initSoundTriggers(soundSystem);
-  
-  // Enhanced reveals
-  initEnhancedReveals();
+
+  return ready;
 }

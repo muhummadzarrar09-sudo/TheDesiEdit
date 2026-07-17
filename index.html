@@ -52,6 +52,9 @@
   <meta name="msapplication-TileColor" content="#C2255C" />
   <meta name="msapplication-tap-highlight" content="no" />
   
+  <!-- ── No-JS resilience: reveals must never hide content without JS ── -->
+  <noscript><style>[data-reveal],[data-reveal-stagger]>*{opacity:1 !important;transform:none !important}</style></noscript>
+  
   <!-- ── Security ── -->
   <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -101,7 +104,7 @@
   }
   </script>
   
-  <!-- ── JSON-LD: WebSite with SearchAction ── -->
+  <!-- ── JSON-LD: WebSite ── -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -109,15 +112,7 @@
     "name": "The Desi Edit",
     "url": "https://thedesiedit.com",
     "description": "Honest reviews of desi products, restaurants, fashion, beauty and wedding vendors — with clear verdicts.",
-    "inLanguage": ["en-PK", "ur"],
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": {
-        "@type": "EntryPoint",
-        "urlTemplate": "https://thedesiedit.com/reviews?q={search_term_string}"
-      },
-      "query-input": "required name=search_term_string"
-    }
+    "inLanguage": ["en-PK", "ur"]
   }
   </script>
   
@@ -191,7 +186,8 @@
   <!-- ── Skip Link (Accessibility) ── -->
   <a href="#page" class="skip-link" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;z-index:10001;padding:1rem 2rem;background:var(--accent);color:var(--bg);font-family:var(--font-ui);font-weight:600;text-decoration:none;border-radius:0 0 8px 0;">Skip to content</a>
   <style>.skip-link:focus{position:fixed;left:0;top:0;width:auto;height:auto;overflow:visible;}</style>
-  <!-- ── Wax Seal Preloader ── -->
+  <!-- ── Wax Seal Preloader (critical inline style = no FOUC flash) ── -->
+  <style>#preloader{position:fixed;inset:0;z-index:10000;background:#1F1814;display:flex;flex-direction:column;align-items:center;justify-content:center;}</style>
   <div class="preloader" id="preloader" aria-hidden="true">
     <div class="preloader__seal">
       <div class="preloader__wax"></div>
@@ -199,17 +195,22 @@
         <div class="preloader__crack-half preloader__crack-half--left"></div>
         <div class="preloader__crack-half preloader__crack-half--right"></div>
       </div>
-      <svg class="preloader__paisley" viewBox="0 0 64 64">
-        <path d="M40 14c-11 0-20 8.5-20 19 0 8.5 6 14.5 13 14.5 6 0 10.5-4.5 10.5-10.5 0-4.8-3.5-8.5-8-8.5-3.6 0-6 2.4-6 5.8 0 2.6 2 4.7 4.5 4.7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      <svg class="preloader__paisley" viewBox="6 8 52 52">
+        <path d="M40 14c-11 0-20 8.5-20 19 0 8.5 6 14.5 13 14.5 6 0 10.5-4.5 10.5-10.5 0-4.8-3.5-8.5-8-8.5-3.6 0-6 2.4-6 5.8 0 2.6 2 4.7 4.5 4.7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" pathLength="100" style="stroke-dasharray:100;stroke-dashoffset:100;"/>
       </svg>
-      <span class="preloader__urdu" lang="ur">صدق</span>
+    </div>
+    <div class="preloader__brand">
+      <span class="preloader__brand-name">The <em>Desi</em> Edit</span>
+      <span class="preloader__brand-sub">Desi life, honestly reviewed</span>
       <span class="preloader__line"></span>
+      <span class="preloader__urdu" lang="ur">صدق</span>
     </div>
   </div>
 
 
   <!-- ── Background Stack ── -->
-  <video id="bgv" class="bg-video" muted playsinline preload="auto" src="/bg.mp4"></video>
+  <!-- src is assigned by landing.js only after a HEAD probe confirms /bg.mp4 exists -->
+  <video id="bgv" class="bg-video" muted playsinline preload="auto"></video>
   <div class="bg-ambient" id="bg-ambient" aria-hidden="true">
     <div class="amb-blob amb-blob--rani"></div>
     <div class="amb-blob amb-blob--marigold"></div>
@@ -244,10 +245,11 @@
       <span>The <em>Desi</em> Edit</span>
     </a>
     <nav class="nav__links">
-      <a href="#verdicts">Reviews</a>
+      <a href="/reviews">Reviews</a>
       <a href="#materials">The Look</a>
       <a href="#workflow">For You</a>
       <a href="#manifesto">Manifesto</a>
+      <a href="/login" class="btn btn--ghost btn--small">Sign In</a>
       <button class="sound-toggle" id="sound-toggle" aria-label="Toggle sound" title="Toggle editorial sounds">
         <div class="sound-toggle__bars">
           <span class="sound-toggle__bar"></span>
@@ -271,8 +273,8 @@
       <div class="hero__watermark" lang="ur" aria-hidden="true">صدف</div>
       
       <div class="hero__inner">
-        <p class="hero__kicker" data-reveal>Curated · Reviewed · Desi</p>
-        <h1 class="hero__title" data-reveal>
+        <p class="kicker hero__kicker">Curated · Reviewed · Desi</p>
+        <h1 class="hero__title">
           Desi life,<br />
           <span class="hero__word-cycle" id="word-cycle">
             <span class="hero__word hero__word--active">honestly</span>
@@ -283,12 +285,12 @@
           </span>
           reviewed.
         </h1>
-        <p class="hero__sub" data-reveal>
+        <p class="hero__sub">
           Food, fashion, beauty, home &amp; weddings — reviewed from real
           experience, ending in a verdict you can shop on. No paid hype. Ever.
         </p>
-        <p class="hero__meta" data-reveal>Join 2,400+ readers · Every Sunday</p>
-        <div class="hero__ctas" data-reveal>
+        <p class="hero__meta">Join 2,400+ readers · Every Sunday</p>
+        <div class="hero__ctas">
           <a href="#cta" class="btn btn--primary" data-magnet>Join the Weekly Edit</a>
           <a href="#impact" class="btn btn--ghost" data-magnet>Read the story</a>
         </div>
@@ -398,7 +400,7 @@
             </div>
             <h3>The rooftop chai khana everyone's posting about — is it actually worth the hype?</h3>
             <p>The doodh patti is the best I've had this year — rich, cardamom-forward, served in a proper cup. But the food is an afterthought and the service collapses after 8pm. Go for the chai, skip the samosas.</p>
-            <span class="verdict verdict--worth" style="margin-top: 1rem;">✓ Worth It</span>
+            <span class="verdict verdict--worth mt-1">✓ Worth It</span>
           </div>
         </article>
         
@@ -479,26 +481,6 @@
             <div class="reel__card-footer">
               <span class="verdict verdict--worth">✓ Worth It</span>
               <span class="stars">★★★★☆</span>
-            </div>
-          </article>
-          <article class="paper reel__card" data-tilt>
-            <div class="reel__card-img" style="background: linear-gradient(135deg, #D4557F, #e8a0b8)"></div>
-            <span class="chip">Beauty</span>
-            <h4>The Rs. 800 lipstick that outlasts a 12-hour shaadi</h4>
-            <p>Matte finish, zero transfer, and didn't dry my lips into the Sahara. A genuine find.</p>
-            <div class="reel__card-footer">
-              <span class="verdict verdict--worth">✓ Worth It</span>
-              <span class="stars">★★★★★</span>
-            </div>
-          </article>
-          <article class="paper reel__card" data-tilt>
-            <div class="reel__card-img" style="background: linear-gradient(135deg, #4A6741, #7a9b6e)"></div>
-            <span class="chip">Finds</span>
-            <h4>The hidden Islamabad bookstore with first-edition Faiz</h4>
-            <p>Tucked behind a pharmacy in F-7. The owner knows every spine. Bring cash and an empty bag.</p>
-            <div class="reel__card-footer">
-              <span class="verdict verdict--worth">✓ Worth It</span>
-              <span class="stars">★★★★★</span>
             </div>
           </article>
         </div>
@@ -592,22 +574,6 @@
         </div>
       </div>
     </section>
-
-    <!-- ── PRESS STRIP ── -->
-    <div class="press" data-reveal>
-      <p class="press__label">As Mentioned In</p>
-      <div class="press__list">
-        <span class="press__item">Dawn Images</span>
-        <span class="press__sep">✦</span>
-        <span class="press__item">The Express Tribune</span>
-        <span class="press__sep">✦</span>
-        <span class="press__item">Mango baat</span>
-        <span class="press__sep">✦</span>
-        <span class="press__item">SUCH TV</span>
-        <span class="press__sep">✦</span>
-        <span class="press__item">The News</span>
-      </div>
-    </div>
 
     <!-- ── 07 · WORKFLOW · pinned gallery ── -->
     <section id="workflow" class="workflow">
@@ -773,28 +739,24 @@
           <h4>Read</h4>
           <ul>
             <li><a href="#verdicts">Latest Verdicts</a></li>
-            <li><a href="/reviews/food">Food &amp; Chai</a></li>
-            <li><a href="/reviews/fashion">Fashion &amp; Lawn</a></li>
-            <li><a href="/reviews/beauty">Beauty</a></li>
-            <li><a href="/reviews/home">Home &amp; Bazaar</a></li>
-            <li><a href="/reviews/weddings">Weddings</a></li>
+            <li><a href="/reviews">All Reviews</a></li>
+            <li><a href="/reviews/article">Featured Review</a></li>
           </ul>
         </div>
         <div class="footer__col">
           <h4>The Desk</h4>
           <ul>
-            <li><a href="/about">About the Editor</a></li>
+            <li><a href="/about">About the Desk</a></li>
             <li><a href="#manifesto">Review Policy</a></li>
             <li><a href="/colophon">Colophon</a></li>
             <li><a href="/tip-line">Send a Tip</a></li>
-            <li><a href="/reading-room">The Reading Room</a></li>
           </ul>
         </div>
         <div class="footer__col">
           <h4>Membership</h4>
           <ul>
             <li><a href="#cta">Subscribe</a></li>
-            <li><a href="/gift">Gift a Membership</a></li>
+            <li><a href="/app">The Reading Room</a></li>
             <li><a href="/login">Sign In</a></li>
             <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
             <li><a href="https://tiktok.com" target="_blank" rel="noopener">TikTok</a></li>
@@ -803,11 +765,12 @@
       </div>
       <div class="footer__bottom">
         <span>© 2026 The Desi Edit · Desi life, honestly reviewed <span lang="ur" class="urdu">— صدف</span></span>
-        <span class="footer__colophon">Set in Fraunces &amp; Lora · Season: Summer / Garmi ☀</span>
+        <span class="footer__colophon">Set in Fraunces &amp; Lora · Season: Summer / Garmi</span>
       </div>
     </div>
   </footer>
 
-  <script type="module" src="/src/main.js"></script>
+  <script type="module" src="/src/site-core.js"></script>
+  <script type="module" src="/src/landing.js"></script>
 </body>
 </html>

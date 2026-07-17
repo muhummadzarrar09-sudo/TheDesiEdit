@@ -141,7 +141,12 @@
 }
 
 .onboarding__cat-icon {
-  font-size: 2.5rem;
+  display: flex;
+}
+
+.onboarding__cat-icon svg {
+  width: 2.25rem;
+  height: 2.25rem;
 }
 
 .onboarding__cat-label {
@@ -218,7 +223,8 @@
     padding: 1.5rem;
   }
   
-  .onboarding__cat-icon {
-    font-size: 2rem;
+  .onboarding__cat-icon svg {
+    width: 1.9rem;
+    height: 1.9rem;
   }
 }

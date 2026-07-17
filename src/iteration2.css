@@ -2,16 +2,17 @@
    ITERATION 2 — Preloader · Sound · Photography · Enhanced Reveals
    ═══════════════════════════════════════════════════════════════════════════════ */
 
-/* ── Wax Seal Preloader ── */
+/* ── Wax Seal Preloader (Phase 3.5 — branded rebuild) ── */
 .preloader {
   position: fixed;
   inset: 0;
   z-index: 10000;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   background: var(--ink);
-  transition: opacity 0.6s var(--ease-out), visibility 0.6s;
+  transition: opacity 0.55s var(--ease-out), visibility 0.55s;
 }
 
 .preloader--done {
@@ -20,13 +21,12 @@
   pointer-events: none;
 }
 
+/* The seal itself */
 .preloader__seal {
   position: relative;
-  width: 180px;
-  height: 180px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 200px;
+  height: 200px;
+  margin-bottom: 3.25rem;
 }
 
 .preloader__wax {
@@ -55,35 +55,71 @@
   z-index: -1;
 }
 
+/* Gold paisley — draws itself in (stroke-dashoffset sweep) */
 .preloader__paisley {
-  width: 64px;
-  height: 64px;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 118px;
+  height: 118px;
   color: var(--accent-2);
-  opacity: 0;
-  transform: scale(0.5);
   z-index: 2;
-  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+  filter: drop-shadow(0 2px 5px rgba(0,0,0,0.45));
 }
 
-.preloader__urdu {
-  position: absolute;
-  bottom: -2.5rem;
-  font-family: var(--font-urdu);
-  font-size: 1.4rem;
+/* Brand block beneath the seal */
+.preloader__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.preloader__brand-name {
+  font-family: var(--font-head);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--bg);
+  letter-spacing: -0.01em;
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.preloader__brand-name em {
+  font-style: italic;
+  color: var(--accent-2);
+}
+
+.preloader__brand-sub {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
   color: var(--accent-2);
   opacity: 0;
-  letter-spacing: 0.05em;
+  transform: translateY(10px);
 }
 
 .preloader__line {
-  position: absolute;
-  bottom: -4rem;
+  display: block;
   width: 0;
   height: 1px;
+  margin-top: 0.4rem;
   background: linear-gradient(90deg, transparent, var(--accent-2), transparent);
 }
 
-/* Seal cracks open animation */
+.preloader__urdu {
+  font-family: var(--font-urdu);
+  font-size: 1.25rem;
+  color: var(--accent-2);
+  opacity: 0;
+  margin-top: 0.35rem;
+  letter-spacing: 0.05em;
+}
+
+/* ── Seal crack assembly ── */
 .preloader__crack {
   position: absolute;
   inset: 0;
@@ -113,7 +149,7 @@
   clip-path: polygon(5% 0, 100% 0, 100% 100%, 3% 100%, 0 85%, 5% 70%, 0 55%, 8% 45%, 0 30%, 5% 15%);
 }
 
-/* Preloader animation sequence */
+/* ── Animation keyframes ── */
 @keyframes sealDrop {
   0% { opacity: 0; transform: scale(0.3) rotate(-30deg); }
   40% { opacity: 1; transform: scale(1.08) rotate(2deg); }
@@ -121,46 +157,60 @@
   100% { opacity: 1; transform: scale(1) rotate(0deg); }
 }
 
-@keyframes sealReveal {
-  0% { opacity: 0; transform: scale(0.5); }
-  50% { opacity: 1; transform: scale(1.1); }
-  100% { opacity: 1; transform: scale(1); }
+@keyframes paisleyDraw {
+  0% { stroke-dashoffset: 100; opacity: 0; }
+  20% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
 }
 
-@keyframes sealCrack {
-  0% { opacity: 1; transform: translateX(0); }
-  100% { opacity: 0; transform: translateX(-40px); }
+@keyframes brandRise {
+  0% { opacity: 0; transform: translateY(14px); }
+  100% { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes sealCrackRight {
-  0% { opacity: 1; transform: translateX(0); }
-  100% { opacity: 0; transform: translateX(40px); }
-}
-
-@keyframes preloaderFade {
-  0% { opacity: 1; }
-  100% { opacity: 0; visibility: hidden; }
-}
-
-.preloader--animate .preloader__wax {
-  animation: sealDrop 0.7s var(--ease-out) forwards;
-}
-
-.preloader--animate .preloader__paisley {
-  animation: sealReveal 0.5s var(--ease-out) 0.4s forwards;
-}
-
-.preloader--animate .preloader__urdu {
-  animation: sealReveal 0.4s var(--ease-out) 0.6s forwards;
-}
-
-.preloader--animate .preloader__line {
-  animation: lineGrow 0.6s var(--ease-out) 0.8s forwards;
+@keyframes urduFade {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
 }
 
 @keyframes lineGrow {
   0% { width: 0; }
-  100% { width: 120px; }
+  100% { width: 150px; }
+}
+
+@keyframes sealCrack {
+  0% { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0; transform: translateX(-44px) rotate(-4deg); }
+}
+
+@keyframes sealCrackRight {
+  0% { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0; transform: translateX(44px) rotate(4deg); }
+}
+
+/* ── Sequence triggers (.preloader--animate) ── */
+.preloader--animate .preloader__wax {
+  animation: sealDrop 0.7s var(--ease-out) forwards;
+}
+
+.preloader--animate .preloader__paisley path {
+  animation: paisleyDraw 0.9s var(--ease-out) 0.45s forwards;
+}
+
+.preloader--animate .preloader__brand-name {
+  animation: brandRise 0.6s var(--ease-out) 0.55s forwards;
+}
+
+.preloader--animate .preloader__brand-sub {
+  animation: brandRise 0.6s var(--ease-out) 0.7s forwards;
+}
+
+.preloader--animate .preloader__line {
+  animation: lineGrow 0.6s var(--ease-out) 0.9s forwards;
+}
+
+.preloader--animate .preloader__urdu {
+  animation: urduFade 0.5s var(--ease-out) 1.05s forwards;
 }
 
 .preloader--cracking .preloader__crack {
@@ -306,46 +356,6 @@
 }
 
 
-/* ── Enhanced Reveal Choreography ── */
-
-/* Line-by-line heading reveal */
-[data-reveal-lines] > * {
-  opacity: 0;
-  transform: translateY(20px);
-}
-
-/* Scale-up reveal for images */
-[data-reveal-scale] {
-  opacity: 0;
-  transform: scale(0.92);
-}
-
-/* Clip-path curtain reveal */
-[data-reveal-curtain] {
-  clip-path: inset(0 100% 0 0);
-}
-
-/* Stagger with direction */
-[data-reveal-stagger-up] > * {
-  opacity: 0;
-  transform: translateY(40px);
-}
-
-[data-reveal-stagger-down] > * {
-  opacity: 0;
-  transform: translateY(-40px);
-}
-
-[data-reveal-stagger-left] > * {
-  opacity: 0;
-  transform: translateX(-40px);
-}
-
-[data-reveal-stagger-right] > * {
-  opacity: 0;
-  transform: translateX(40px);
-}
-
 
 /* ── Horizontal Reviews Reel ── */
 .reel {
@@ -431,38 +441,22 @@
 }
 
 
-/* ── Category Tint Washes ── */
-.section-tint {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.04;
-  z-index: 0;
-  transition: opacity 0.6s var(--ease-out);
-}
-
-.section-tint--food { background: var(--cat-food); }
-.section-tint--fashion { background: var(--cat-fashion); }
-.section-tint--beauty { background: var(--cat-beauty); }
-.section-tint--home { background: var(--cat-home); }
-.section-tint--weddings { background: var(--cat-weddings); }
-
-section > *:not(.section-tint) {
-  position: relative;
-  z-index: 1;
-}
-
 
 /* ── Responsive additions ── */
 @media (max-width: 768px) {
   .preloader__seal {
-    width: 140px;
-    height: 140px;
+    width: 150px;
+    height: 150px;
+    margin-bottom: 2.5rem;
   }
-  
+
   .preloader__paisley {
-    width: 48px;
-    height: 48px;
+    width: 88px;
+    height: 88px;
+  }
+
+  .preloader__brand-name {
+    font-size: 1.55rem;
   }
   
   .sound-toggle {
