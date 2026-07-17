@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Reading Room — The Desi Edit</title>
+  <meta name="description" content="Your personal reading room — saved reviews, community verdicts, and curated picks." />
+  <meta name="theme-color" content="#FBF6EE" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%231F1814"/><path d="M40 14c-11 0-20 8.5-20 19 0 8.5 6 14.5 13 14.5 6 0 10.5-4.5 10.5-10.5 0-4.8-3.5-8.5-8-8.5-3.6 0-6 2.4-6 5.8 0 2.6 2 4.7 4.5 4.7" fill="none" stroke="%23E8A33D" stroke-width="4" stroke-linecap="round"/></svg>' />
+  <noscript><style>[data-reveal],[data-reveal-stagger]>*{opacity:1 !important;transform:none !important}</style></noscript>
+</head>
+<body>
+
+  <!-- Background -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="amb-blob amb-blob--rani"></div>
+    <div class="amb-blob amb-blob--marigold"></div>
+    <div class="amb-blob amb-blob--mehndi"></div>
+  </div>
+  <div class="bg-tint" aria-hidden="true"></div>
+  <svg class="grain" aria-hidden="true"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" /><feColorMatrix type="saturate" values="0" /></filter><rect width="100%" height="100%" filter="url(#noise)" /></svg>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Nav -->
+  <header class="nav" id="nav">
+    <a href="/" class="nav__logo">
+      <svg class="paisley" viewBox="0 0 64 64" aria-hidden="true"><path d="M40 14c-11 0-20 8.5-20 19 0 8.5 6 14.5 13 14.5 6 0 10.5-4.5 10.5-10.5 0-4.8-3.5-8.5-8-8.5-3.6 0-6 2.4-6 5.8 0 2.6 2 4.7 4.5 4.7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+      <span>The <em>Desi</em> Edit</span>
+    </a>
+    <nav class="nav__links">
+      <a href="/reviews">Reviews</a>
+      <a href="/app" style="color: var(--accent); font-weight: 600;">Reading Room</a>
+      <a href="/#manifesto">Manifesto</a>
+      <a href="/" class="btn btn--ghost btn--small">Sign Out</a>
+    </nav>
+  </header>
+
+  <div id="page">
+
+    <!-- Dashboard Header -->
+    <div class="dash__header" data-reveal>
+      <div class="dash__welcome">
+        <p class="kicker">The Reading Room</p>
+        <h1 id="welcome-header">Assalamu alaikum, <span class="accent-i" id="user-first-name">Reader.</span></h1>
+        <p class="dash__sub">Your saved verdicts, curated picks, and community votes — all in one place.</p>
+      </div>
+      <div class="dash__avatar">
+        <div class="dash__avatar-circle" id="user-avatar-circle">R</div>
+        <p class="dash__avatar-name" id="user-display-name">Valued Reader</p>
+        <p class="dash__avatar-since" id="user-member-since">Member since July 2026</p>
+      </div>
+    </div>
+
+    <!-- Stats Strip -->
+    <div class="dash__stats" data-reveal-stagger>
+      <div class="paper dash__stat">
+        <span class="dash__stat-num" id="stat-saved">0</span>
+        <span class="dash__stat-label">Reviews saved</span>
+      </div>
+      <div class="paper dash__stat">
+        <span class="dash__stat-num" id="stat-votes">0</span>
+        <span class="dash__stat-label">Verdicts cast</span>
+      </div>
+      <div class="paper dash__stat">
+        <span class="dash__stat-num" id="stat-collections">0</span>
+        <span class="dash__stat-label">Collections</span>
+      </div>
+      <div class="paper dash__stat">
+        <span class="dash__stat-num" id="stat-weeks">1</span>
+        <span class="dash__stat-label">Weeks reading</span>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="dash__tabs" data-reveal>
+      <button class="dash__tab dash__tab--active" data-tab="saved">Saved Reviews</button>
+      <button class="dash__tab" data-tab="community">Community Votes</button>
+      <button class="dash__tab" data-tab="collections">My Collections</button>
+    </div>
+
+    <!-- Tab Content: Saved Reviews -->
+    <div class="dash__panel dash__panel--active" id="panel-saved">
+      <div class="dash__grid" data-reveal-stagger>
+        <a href="/reviews/article" class="paper archive__card" data-tilt>
+          <div class="archive__card-img" style="background-image: url('/images/review-chai-khana.jpg')">
+            <span class="archive__card-number">№ 047</span>
+          </div>
+          <div class="archive__card-meta"><span class="chip">Food &amp; Chai</span><span>Saved 2d ago</span></div>
+          <h3>The rooftop chai khana everyone's posting about</h3>
+          <div class="archive__card-footer">
+            <span class="verdict verdict--worth">✓ Worth It</span>
+            <span class="stars">★★★★☆</span>
+          </div>
+        </a>
+        <a href="/reviews/article" class="paper archive__card" data-tilt>
+          <div class="archive__card-img" style="background-image: url('/images/hero-fabric.jpg')">
+            <span class="archive__card-number">№ 046</span>
+          </div>
+          <div class="archive__card-meta"><span class="chip">Fashion &amp; Lawn</span><span>Saved 5d ago</span></div>
+          <h3>The Khaadi unstitched that actually survives a wash</h3>
+          <div class="archive__card-footer">
+            <span class="verdict verdict--worth">✓ Worth It</span>
+            <span class="stars">★★★★☆</span>
+          </div>
+        </a>
+        <a href="/reviews/article" class="paper archive__card" data-tilt>
+          <div class="archive__card-img" style="background-image: url('/images/hero-wedding.jpg')">
+            <span class="archive__card-number">№ 043</span>
+          </div>
+          <div class="archive__card-meta"><span class="chip">Weddings</span><span>Saved 1w ago</span></div>
+          <h3>The mehndi artist who ghosted after the advance</h3>
+          <div class="archive__card-footer">
+            <span class="verdict verdict--skip">✕ Skip It</span>
+            <span class="stars">★☆☆☆☆</span>
+          </div>
+        </a>
+        <a href="/reviews/article" class="paper archive__card" data-tilt>
+          <div class="archive__card-img" style="background-image: url('/images/hero-chai.jpg')">
+            <span class="archive__card-number">№ 044</span>
+          </div>
+          <div class="archive__card-meta"><span class="chip">Food &amp; Chai</span><span>Saved 1w ago</span></div>
+          <h3>The biryani that lives up to its Instagram fame</h3>
+          <div class="archive__card-footer">
+            <span class="verdict verdict--worth">✓ Worth It</span>
+            <span class="stars">★★★★★</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Tab Content: Community Votes -->
+    <div class="dash__panel" id="panel-community">
+      <div class="community__intro" data-reveal>
+        <h2>Your verdict matters.</h2>
+        <p>Vote on these reviews — does the community agree with the official verdict?</p>
+      </div>
+      <div class="community__list" data-reveal-stagger>
+        
+        <!-- Vote Card 1 -->
+        <div class="paper community__card" data-tilt data-slug="rooftop-chai-khana">
+          <div class="community__card-top">
+            <div class="archive__card-meta"><span class="chip">Food &amp; Chai</span><span>№ 047</span></div>
+            <span class="verdict verdict--worth">✓ Worth It</span>
+          </div>
+          <h3>The rooftop chai khana everyone's posting about</h3>
+          <p class="community__excerpt">The doodh patti is the best I've had this year — but go for the chai, not the food.</p>
+          <div class="community__bar">
+            <div class="community__bar-fill" style="width: 78%;">
+              <span>78% agree</span>
+            </div>
+          </div>
+          <div class="community__votes">
+            <button class="community__vote community__vote--agree" data-vote="agree">
+              <span>✓</span> Agree
+            </button>
+            <button class="community__vote" data-vote="disagree">
+              <span>✕</span> Disagree
+            </button>
+            <button class="community__vote" data-vote="onlyif">
+              <span>～</span> Depends
+            </button>
+          </div>
+          <p class="community__count">142 votes so far</p>
+        </div>
+
+        <!-- Vote Card 2 -->
+        <div class="paper community__card" data-tilt data-slug="viral-lawn-unstitched-truth">
+          <div class="community__card-top">
+            <div class="archive__card-meta"><span class="chip">Fashion &amp; Lawn</span><span>№ 046</span></div>
+            <span class="verdict verdict--skip">✕ Skip It</span>
+          </div>
+          <h3>That viral lawn collection — the unstitched truth</h3>
+          <p class="community__excerpt">The campaign photos are stunning. The fabric creased before I finished unfolding it.</p>
+          <div class="community__bar">
+            <div class="community__bar-fill" style="width: 91%; background: var(--accent);">
+              <span>91% agree</span>
+            </div>
+          </div>
+          <div class="community__votes">
+            <button class="community__vote community__vote--agree" data-vote="agree">
+              <span>✓</span> Agree
+            </button>
+            <button class="community__vote" data-vote="disagree">
+              <span>✕</span> Disagree
+            </button>
+            <button class="community__vote" data-vote="onlyif">
+              <span>～</span> Depends
+            </button>
+          </div>
+          <p class="community__count">89 votes so far</p>
+        </div>
+
+        <!-- Vote Card 3 -->
+        <div class="paper community__card" data-tilt data-slug="800-lipstick-12-hour-shaadi">
+          <div class="community__card-top">
+            <div class="archive__card-meta"><span class="chip">Beauty</span><span>№ 040</span></div>
+            <span class="verdict verdict--worth">✓ Worth It</span>
+          </div>
+          <h3>The Rs. 800 lipstick that outlasts a 12-hour shaadi</h3>
+          <p class="community__excerpt">Matte finish, zero transfer, didn't dry my lips into the Sahara.</p>
+          <div class="community__bar">
+            <div class="community__bar-fill" style="width: 64%;">
+              <span>64% agree</span>
+            </div>
+          </div>
+          <div class="community__votes">
+            <button class="community__vote community__vote--agree" data-vote="agree">
+              <span>✓</span> Agree
+            </button>
+            <button class="community__vote" data-vote="disagree">
+              <span>✕</span> Disagree
+            </button>
+            <button class="community__vote" data-vote="onlyif">
+              <span>～</span> Depends
+            </button>
+          </div>
+          <p class="community__count">56 votes so far</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Tab Content: Collections -->
+    <div class="dash__panel" id="panel-collections">
+      <div class="collections__grid" data-reveal-stagger>
+        <div class="paper collection__card">
+          <div class="collection__card-header">
+            <h3>🫖 My Top 5 Chai Khanas</h3>
+            <span class="collection__count">5 reviews</span>
+          </div>
+          <div class="collection__previews">
+            <div class="collection__preview" style="background-image: url('/images/review-chai-khana.jpg')"></div>
+            <div class="collection__preview" style="background-image: url('/images/hero-chai.jpg')"></div>
+            <div class="collection__preview" style="background: var(--surface)"></div>
+            <div class="collection__preview collection__preview--more">+2</div>
+          </div>
+          <p class="collection__desc">The best chai spots in Islamabad — ranked by doodh patti quality.</p>
+        </div>
+        <div class="paper collection__card">
+          <div class="collection__card-header">
+            <h3>🧵 Lawn Season 2026</h3>
+            <span class="collection__count">8 reviews</span>
+          </div>
+          <div class="collection__previews">
+            <div class="collection__preview" style="background-image: url('/images/hero-fabric.jpg')"></div>
+            <div class="collection__preview" style="background: linear-gradient(135deg, #C2255C, #e8a0b8)"></div>
+            <div class="collection__preview" style="background: linear-gradient(135deg, #9B1B4A, #d4557f)"></div>
+            <div class="collection__preview collection__preview--more">+5</div>
+          </div>
+          <p class="collection__desc">Every lawn drop reviewed this season — worth it vs skip it.</p>
+        </div>
+        <div class="paper collection__card collection__card--new">
+          <div class="collection__card-header">
+            <h3>+ New Collection</h3>
+          </div>
+          <p class="collection__desc">Create a curated list of reviews — share with friends or keep private.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__signoff">Made with chai.<br />Written with <em>honesty.</em></p>
+      <div class="footer__bottom">
+        <span>© 2026 The Desi Edit — <span lang="ur" class="urdu">حقیقت</span></span>
+        <span class="footer__colophon">Set in Fraunces &amp; Lora</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/site-core.js"></script>
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>
